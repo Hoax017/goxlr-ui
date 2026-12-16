@@ -768,6 +768,12 @@ export default {
                 ttsOnButton: "TTS on button press",
                 ttsOnButtonAccessibility: "Speak the button status when pressed, either via screen reader or system TTS",
 
+                streamDeck: "Connect to the official TC-Helicon Stream Deck plugin",
+                streamDeckAccessibility: "Lets the buttons of the official TC-Helicon GoXLR Stream Deck plugin control the GoXLR",
+                streamDeckInstallPlugin: "Install / reinstall Stream Deck plugin",
+                streamDeckInstallFailed: "The plugin installer from the official GoXLR App or the Stream Deck software wasn't found. Install the Stream Deck software, then get the plugin from",
+                streamDeckMarketplace: "the Elgato Marketplace",
+
                 recoverDefaults: "Recover Defaults",
                 recoverOptions: {
                     profiles: "Profiles",
@@ -859,6 +865,15 @@ export default {
                 unknown: "UNKNOWN",
             },
             incompatibleDriver: "The installed drivers are incompatible with this firmware, click here to download the latest driver.",
+        },
+
+        // Stream Deck connection status (bottom right)
+        streamDeck: {
+            connected: "Connected to Stream Deck",
+            connecting: "Connecting to Stream Deck...",
+            notConnected: "Not Connected to Stream Deck App",
+            retryTitle: "Click to try connecting to the Stream Deck again",
+            enableTitle: "Click to connect to the official TC-Helicon Stream Deck plugin",
         },
 
         // Strings used in Profile and Microphone Profile Management.

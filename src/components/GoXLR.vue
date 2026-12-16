@@ -54,7 +54,10 @@
         </Tab>
       </Tabs>
     </template>
-    <VersionCheck @firmware-click="onFirmwareClicked" />
+    <div class="statusFooter">
+      <VersionCheck @firmware-click="onFirmwareClicked" />
+      <StreamDeckStatus/>
+    </div>
     <Language v-if="!utilitySupportsLanguages()" />
     <A11yNotifications/>
 
@@ -142,6 +145,7 @@ import ContentContainer from "@/components/containers/ContentContainer.vue";
 import CenteredContainer from "@/components/containers/CenteredContainer.vue";
 import GoXLRVisualiser from "@/components/visualisation/GoXLRVisualiser.vue";
 import VersionCheck from "@/components/VersionCheck.vue";
+import StreamDeckStatus from "@/components/StreamDeckStatus.vue";
 import {HighlightArea} from "@/components/visualisation/VisualiserHelper";
 import Language from "@/components/Language.vue";
 import AccessibleModal from "@/components/design/modal/AccessibleModal.vue";
@@ -155,6 +159,7 @@ export default {
     AccessibleModal,
     Language,
     VersionCheck,
+    StreamDeckStatus,
     GoXLRVisualiser,
     A11yNotifications,
     CenteredContainer,
@@ -480,6 +485,11 @@ export default {
 #main {
   width: 100%;
   font-size: 10pt;
+}
+
+.statusFooter {
+  position: relative;
+  min-height: 1.5em;
 }
 </style>
 

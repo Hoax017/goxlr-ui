@@ -53,6 +53,19 @@
                         :enabled="isTTSEnabled()" @change="setTTSEnabled"
                         :description="$t('message.system.settings.ttsOnButtonAccessibility')"/>
 
+        <div v-if="isStreamDeckAvailable()">
+          <BooleanSetting :label="$t('message.system.settings.streamDeck')"
+                          :enabled="isStreamDeckEnabled()" @change="setStreamDeckEnabled"
+                          :description="$t('message.system.settings.streamDeckAccessibility')"/>
+          <div v-if="isStreamDeckEnabled()" class="streamDeckPlugin">
+            <button @click="installStreamDeckPlugin">{{ $t('message.system.settings.streamDeckInstallPlugin') }}</button>
+            <div v-if="streamDeckInstallFailed" class="error" role="alert">
+              {{ $t('message.system.settings.streamDeckInstallFailed') }}
+              <a :href="streamDeckMarketplace" target="_blank">{{ $t('message.system.settings.streamDeckMarketplace') }}</a>
+            </div>
+          </div>
+        </div>
+
 
         <div class="recoverDefaults" role="group" :aria-label="$t('message.system.settings.recoverDefaults')">
           <div class="label">{{ $t('message.system.settings.recoverDefaults') }}</div>
@@ -125,6 +138,8 @@ export default {
   data() {
     return {
       isShutdown: false,
+      streamDeckInstallFailed: false,
+      streamDeckMarketplace: "https://marketplace.elgato.com/product/goxlr-plugin-d30b9add-2aad-43e1-800c-f02e15c20b63",
     }
   },
 
@@ -401,6 +416,26 @@ export default {
       return store.getConfig().tts_enabled;
     },
 
+    isStreamDeckAvailable() {
+      const streamDeck = store.getConfig().stream_deck;
+      return streamDeck !== undefined && streamDeck !== null;
+    },
+
+    isStreamDeckEnabled() {
+      return store.getConfig().stream_deck.enabled;
+    },
+
+    setStreamDeckEnabled(value) {
+      websocket.send_daemon_command({"SetStreamDeckEnabled": value});
+    },
+
+    installStreamDeckPlugin() {
+      this.streamDeckInstallFailed = false;
+      websocket.send_daemon_command("InstallStreamDeckPlugin").catch(() => {
+        this.streamDeckInstallFailed = true;
+      });
+    },
+
     setTTSEnabled(value) {
       websocket.send_daemon_command({"SetTTSEnabled": value});
     },
@@ -477,6 +512,32 @@ export default {
 .recoverDefaults .buttons div button:hover {
   border: 1px solid #fff;
   color: #fff;
+}
+
+.streamDeckPlugin {
+  padding: 0 10px 10px 10px;
+  color: #ccc;
+}
+
+.streamDeckPlugin button {
+  border: 1px solid #CCCCCC;
+  background-color: transparent;
+  color: #ccc;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+.streamDeckPlugin button:hover {
+  border: 1px solid #fff;
+  color: #fff;
+}
+
+.streamDeckPlugin .error {
+  margin-top: 8px;
+}
+
+.streamDeckPlugin a {
+  color: #59b1b6;
 }
 
 .shutdownButton {
